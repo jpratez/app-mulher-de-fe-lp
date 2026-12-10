@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>App Mulher de Fé: Versículos Bíblicos Explicados em Áudio</title>
 <meta name="description" content="Mais de 500 versículos bíblicos voltados à vida da mulher, com explicações simples em áudio e ensinamentos de Ester, Rute, Ana, Débora e outras mulheres da Bíblia.">
+<link rel="preload" as="image" href="assets/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <style>
   :root{
     --white:#FFFFFF;
@@ -229,6 +230,11 @@
   .audio-skip b{position:absolute;font-size:9px;font-weight:800;top:50%;left:50%;transform:translate(-50%,-38%);}
   .audio-play{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#BE185D;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.2);}
   .audio-play svg{width:22px;height:22px;fill:currentColor;}
+  .audio-hint{margin:-2px 0 0;text-align:center;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FBCFE8;}
+  .audio-item.playing .audio-hint,.audio-item.active .audio-hint{display:none;}
+  .audio-item:not(.active) .audio-play{animation:play-pulse 1.8s ease-out infinite;}
+  @keyframes play-pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55);}70%{box-shadow:0 0 0 12px rgba(255,255,255,0);}100%{box-shadow:0 0 0 0 rgba(255,255,255,0);}}
+  @media (prefers-reduced-motion:reduce){ .audio-item .audio-play{animation:none !important;} }
   .audio-play .i-pause{display:none;}
   .audio-item.playing .i-play{display:none;}
   .audio-item.playing .i-pause{display:block;}
@@ -442,7 +448,8 @@
   .demo-btn svg{width:22px;height:22px;}
   .demo-card.shot-card{border:0;background:none;padding:0;box-shadow:none;width:auto;display:block;}
   .demo-card.shot-card img{display:block;height:100%;width:auto;border-radius:22px;box-shadow:var(--shadow-md);}
-  .bonus-phone{display:block;height:340px;width:auto;margin:0 auto;}
+  .bonus-phone{display:block;height:280px;width:auto;margin:0 auto;}
+  .bonus-book{display:block;height:250px;width:auto;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22));}
   .bonus-shot{display:block;height:300px;width:auto;margin:0 auto;border-radius:18px;box-shadow:var(--shadow-md);}
   .track-testi{align-items:stretch;}
   .demo-card.testi-card{height:auto;min-height:300px;border:1px solid var(--border,#F5D9E6);border-radius:18px;background:#fff;align-items:flex-start;justify-content:flex-start;gap:12px;padding:22px 20px;text-align:left;margin-block:0;margin-inline:0 22px;}
@@ -478,7 +485,7 @@
 <header class="hero">
   <div class="container">
     <span class="logo-shine">
-      <img class="hero-logo" src="assets/logo.webp" alt="App Mulher de Fé" width="460" height="460" fetchpriority="high" decoding="async">
+      <img class="hero-logo" src="assets/logo.webp" alt="App Mulher de Fé" width="360" height="360" fetchpriority="high" decoding="async">
     </span>
     <h1>Descubra o que a Bíblia Ensina sobre seu Valor, sua Fé e seu Propósito como Mulher, mesmo que a Correria do Dia a Dia não Deixe Tempo para Estudar a Palavra</h1>
     <p>Tenha acesso a mais de 500 versículos selecionados especialmente para a vida da mulher, explicados em áudio de forma simples, fácil e didática, mostrando como aplicar os ensinamentos na prática no seu dia dia.</p>
@@ -496,6 +503,7 @@
           <button class="audio-play" type="button" aria-label="Ouvir ou pausar prévia 3"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
           <button class="audio-skip" type="button" data-skip="10" aria-label="Avançar 10 segundos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 4 21 10 15 10"/></svg><b>10</b></button>
         </div>
+        <p class="audio-hint">Clique em play pra ouvir</p>
       </div>
       <div class="audio-item" data-src="assets/audio/previa-2.m4a" data-dur="993.2">
         <div class="audio-top">
@@ -508,6 +516,7 @@
           <button class="audio-play" type="button" aria-label="Ouvir ou pausar prévia 2"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
           <button class="audio-skip" type="button" data-skip="10" aria-label="Avançar 10 segundos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 4 21 10 15 10"/></svg><b>10</b></button>
         </div>
+        <p class="audio-hint">Clique em play pra ouvir</p>
       </div>
       <div class="audio-item" data-src="assets/audio/previa-3.m4a" data-dur="1048.7">
         <div class="audio-top">
@@ -520,6 +529,7 @@
           <button class="audio-play" type="button" aria-label="Ouvir ou pausar prévia 4"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
           <button class="audio-skip" type="button" data-skip="10" aria-label="Avançar 10 segundos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 4 21 10 15 10"/></svg><b>10</b></button>
         </div>
+        <p class="audio-hint">Clique em play pra ouvir</p>
       </div>      <div class="audio-item" data-src="assets/audio/previa-4.m4a" data-dur="604.6">
         <div class="audio-top">
           <div class="audio-cover" aria-hidden="true"><img src="assets/capa-paz.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></div>
@@ -531,6 +541,7 @@
           <button class="audio-play" type="button" aria-label="Ouvir ou pausar prévia 1"><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
           <button class="audio-skip" type="button" data-skip="10" aria-label="Avançar 10 segundos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 4 21 10 15 10"/></svg><b>10</b></button>
         </div>
+        <p class="audio-hint">Clique em play pra ouvir</p>
       </div>
 
     </div>
@@ -772,7 +783,7 @@
       <span class="badge-pill">Acesso Imediato</span>
       <h3>App Mulher de Fé</h3>
       <p>Tenha acesso a mais de 500 versículos selecionados sobre a vida da mulher, com explicações simples em áudio que facilitam o entendimento de cada passagem.</p>
-      <img class="app-mockup mockup-section" src="assets/mockup-app.webp" alt="App Mulher de Fé" width="1000" height="720" loading="lazy" decoding="async">
+      <img class="app-mockup mockup-section" src="assets/mockup-app.webp" alt="App Mulher de Fé" width="900" height="648" loading="lazy" decoding="async">
 
       <div class="content-list content-list--on-navy">
         <div class="content-item">
@@ -855,7 +866,7 @@
       </div>
       <div class="card bonus-card">
         <span class="bonus-tag">Bônus #2</span>
-        <img class="bonus-shot" src="assets/bonus-devocional.webp" alt="Devocional Mulher com Deus 365 Dias" width="520" height="1125" loading="lazy" decoding="async">
+        <img class="bonus-book" src="assets/bonus-devocional-book.webp" alt="Devocional Mulher com Deus 365 Dias" width="480" height="669" loading="lazy" decoding="async">
         <h4>Devocional Mulher com Deus 365 Dias Edição 2027:</h4>
         <p>Tenha um momento especial de reflexão com Deus todos os dias, por meio de conteúdos devocionais para fortalecer sua caminhada de fé.</p>
         <div class="bonus-price-line">
@@ -927,7 +938,7 @@
           <span class="badge-last">Última chance &mdash; oferta termina hoje</span>
         </div>
         <h3>PLANO COMPLETO</h3>
-        <img class="app-mockup mockup-plan-full" src="assets/mockup-app.webp" alt="App Mulher de Fé" width="1000" height="720" loading="lazy" decoding="async">
+        <img class="app-mockup mockup-plan-full" src="assets/mockup-app.webp" alt="App Mulher de Fé" width="900" height="648" loading="lazy" decoding="async">
         <span class="plan-more">2X MAIS CONTEÚDOS</span>
         <p class="receives">O que inclui:</p>
         <ul class="checklist">
@@ -1135,7 +1146,7 @@
   (function(){
     var car=document.querySelector('.carousel-app'); if(!car) return;
     var tr=car.querySelector('.track-app'), cards=tr.children, n=cards.length/2;
-    var x=0, half=0, step=0, last=0, started=false, dragging=false, hover=false, pausedUntil=0, anim=null;
+    var x=0, half=0, step=0, last=0, visible=true, started=false, dragging=false, hover=false, pausedUntil=0, anim=null;
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function measure(){ half=cards[n].offsetLeft-cards[0].offsetLeft; step=cards[1].offsetLeft-cards[0].offsetLeft; }
     function render(){ var m=x%half; if(m>0) m-=half; tr.style.transform='translate3d('+m+'px,0,0)'; }
@@ -1152,8 +1163,10 @@
     car.addEventListener('pointerup',up); car.addEventListener('pointercancel',up);
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ started=true; o.disconnect(); } },{threshold:0.7}).observe(car);
+      new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible) last=performance.now(); },{rootMargin:'200px'}).observe(car);
     } else { started=true; }
     function tick(t){
+      if(!visible && !anim){ last=t; requestAnimationFrame(tick); return; }
       var dt=(t-last)/1000; last=t; if(dt>0.1) dt=0.016;
       if(anim){ var p=Math.min(1,(t-anim.t0)/anim.d), e=1-Math.pow(1-p,3); x=anim.from+(anim.to-anim.from)*e; if(p>=1) anim=null; }
       else if(started && !reduce && !dragging && !hover && t>pausedUntil && half){ x-=half/100*dt; }
