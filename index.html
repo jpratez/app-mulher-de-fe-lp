@@ -458,6 +458,56 @@
   .testi-stars svg{width:18px;height:18px;}
   .testi-card blockquote{margin:0;font-size:14.5px;line-height:1.55;color:var(--text,#2A1722);font-weight:500;}
   @media (min-width:700px){ .testi-card blockquote{font-size:15.5px;} .testi-avatar{width:72px;height:72px;} }
+  /* DECORAÇÃO FLORAL */
+  .deco{position:relative;overflow-x:clip;}
+  .deco > *{position:relative;z-index:1;}
+  .deco::before,.deco::after{content:"";position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain;background-position:center;z-index:0;width:clamp(120px,30vw,280px);}
+  .db-ramo::before,.da-ramo::after{aspect-ratio:4/3;background-image:url(assets/deco/ramo.svg);}
+  .db-flores::before,.da-flores::after{aspect-ratio:1/1;background-image:url(assets/deco/flores.svg);width:clamp(100px,24vw,230px);}
+  .db-maos::before,.da-maos::after{aspect-ratio:260/340;background-image:url(assets/deco/maos.svg);width:clamp(90px,20vw,190px);}
+  .pb-tl::before{top:-6px;left:-34px;transform:scaleY(-1);}
+  .pb-tr::before{top:-6px;right:-34px;transform:rotate(180deg);}
+  .pa-bl::after{bottom:-6px;left:-34px;}
+  .pa-br::after{bottom:-6px;right:-34px;transform:scaleX(-1);}
+  .db-flores.pb-tl::before,.db-maos.pb-tl::before{transform:rotate(-10deg);}
+  .db-flores.pb-tr::before,.db-maos.pb-tr::before{transform:rotate(10deg);}
+  .da-flores.pa-bl::after,.da-maos.pa-bl::after{transform:rotate(-8deg);}
+  .da-flores.pa-br::after,.da-maos.pa-br::after{transform:rotate(8deg);}
+  .db-maos.pb-tl::before,.db-maos.pb-tr::before{top:14px;}
+  .deco-soft::before,.deco-soft::after{opacity:.38;filter:saturate(.9) brightness(1.05);}
+  .floral-divider{position:relative;height:0;z-index:3;pointer-events:none;}
+  .floral-divider::before{content:"";position:absolute;left:50%;top:-30px;width:min(300px,72vw);height:60px;transform:translateX(-50%);background:url(assets/deco/divisor.svg) center/contain no-repeat;}
+  @media (max-width:699px){
+    .deco::before,.deco::after{width:100px;opacity:.85;}
+    .db-flores::before,.da-flores::after{width:80px;}
+    .db-maos::before,.da-maos::after{width:62px;}
+    .pb-tl::before,.pb-tr::before{top:-26px;}
+    .pa-bl::after,.pa-br::after{bottom:-26px;}
+    .pb-tl::before,.pa-bl::after{left:-30px;}
+    .pb-tr::before,.pa-br::after{right:-30px;}
+    .db-maos.pb-tl::before,.db-maos.pb-tr::before{top:-10px;}
+    .deco-soft::before,.deco-soft::after{opacity:.32;}
+  }
+  /* DECORAÇÃO EVANGÉLICA */
+  .db-pomba::before,.da-pomba::after{aspect-ratio:300/220;background-image:url(assets/deco/pomba.svg);width:clamp(150px,22vw,260px);}
+  .db-biblia::before,.da-biblia::after{aspect-ratio:300/210;background-image:url(assets/deco/biblia.svg);width:clamp(150px,22vw,260px);}
+  .db-cruz::before,.da-cruz::after{aspect-ratio:200/290;background-image:url(assets/deco/cruz.svg);width:clamp(80px,11vw,140px);}
+  .db-trigo::before,.da-trigo::after{aspect-ratio:160/300;background-image:url(assets/deco/trigo.svg);width:clamp(80px,11vw,140px);}
+  .db-lirio::before,.da-lirio::after{aspect-ratio:200/270;background-image:url(assets/deco/lirio.svg);width:clamp(80px,11vw,140px);}
+  .db-borboleta::before,.da-borboleta::after{aspect-ratio:170/130;background-image:url(assets/deco/borboleta.svg);width:clamp(90px,10vw,150px);}
+  .db-pomba.pb-tl::before,.db-biblia.pb-tl::before,.db-cruz.pb-tl::before,.db-trigo.pb-tl::before,.db-lirio.pb-tl::before,.db-borboleta.pb-tl::before{transform:rotate(-6deg);top:8px;}
+  .db-pomba.pb-tr::before,.db-biblia.pb-tr::before,.db-cruz.pb-tr::before,.db-trigo.pb-tr::before,.db-lirio.pb-tr::before,.db-borboleta.pb-tr::before{transform:rotate(6deg);top:8px;}
+  .deco:not(.hero){background-image:url(assets/deco/faiscas.svg);background-size:380px 380px;}
+  .floral-divider::before{width:min(340px,80vw);height:68px;top:-34px;}
+  .fd-cruz::before{background-image:url(assets/deco/divisor-cruz.svg);}
+  .fd-pomba::before{background-image:url(assets/deco/divisor-pomba.svg);}
+  .fd-biblia::before{background-image:url(assets/deco/divisor-biblia.svg);}
+  @media (max-width:699px){
+    .db-pomba::before,.da-pomba::after,.db-biblia::before,.da-biblia::after{width:96px;}
+    .db-cruz::before,.da-cruz::after,.db-trigo::before,.da-trigo::after,.db-lirio::before,.da-lirio::after{width:56px;}
+    .db-borboleta::before,.da-borboleta::after{width:64px;}
+    .db-pomba.pb-tl::before,.db-biblia.pb-tl::before,.db-cruz.pb-tl::before,.db-trigo.pb-tl::before,.db-lirio.pb-tl::before,.db-borboleta.pb-tl::before,.db-pomba.pb-tr::before,.db-biblia.pb-tr::before,.db-cruz.pb-tr::before,.db-trigo.pb-tr::before,.db-lirio.pb-tr::before,.db-borboleta.pb-tr::before{top:-10px;}
+  }
   @keyframes demo-scroll-right{
     from{transform:translateX(-50%);}
     to{transform:translateX(0%);}
@@ -482,7 +532,7 @@
 </script>
 
 <!-- HERO -->
-<header class="hero">
+<header class="hero deco deco-soft db-ramo pb-tr da-borboleta pa-bl">
   <div class="container">
     <span class="logo-shine">
       <img class="hero-logo" src="assets/logo.webp" alt="App Mulher de Fé" width="360" height="360" fetchpriority="high" decoding="async">
@@ -564,7 +614,7 @@
 </header>
 
 <!-- CARROSSEL DE FOLHAS DEMONSTRATIVAS -->
-<section class="bg-white">
+<section class="bg-white deco db-pomba pb-tl da-maos pa-br">
   <div class="container">
     <div class="section-head">
       <h2>Veja por dentro o aplicativo que reúne ensinamentos da Bíblia especialmente para a vida da mulher:</h2>
@@ -619,7 +669,8 @@
 </section>
 
 <!-- O APP POSSUI -->
-<section class="bg-gray">
+<div class="floral-divider fd-cruz" aria-hidden="true"></div>
+<section class="bg-gray deco db-flores pb-tr da-trigo pa-bl">
   <div class="container">
     <div class="section-head">
       <h2>O App Mulher de Fé possui:</h2>
@@ -657,7 +708,7 @@
 </section>
 
 <!-- ANTES / DEPOIS -->
-<section class="bg-white">
+<section class="bg-white deco db-lirio pb-tr da-flores pa-br">
   <div class="container">
     <div class="grid-2">
       <div class="compare-card antes">
@@ -699,7 +750,8 @@
 </section>
 
 <!-- IDEAL PARA VOCÊ QUE DESEJA -->
-<section class="bg-gray">
+<div class="floral-divider fd-pomba" aria-hidden="true"></div>
+<section class="bg-gray deco db-maos pb-tr da-biblia pa-bl">
   <div class="container">
     <div class="section-head">
       <h2>O App Mulher de Fé é ideal para você que deseja:</h2>
@@ -752,7 +804,7 @@
 </section>
 
 <!-- PROVA SOCIAL (carrossel de depoimentos em texto) -->
-<section class="bg-white">
+<section class="bg-white deco db-borboleta pb-tl da-ramo pa-br">
   <div class="container">
     <div class="section-head">
       <h2>Veja o que as mulheres estão falando:</h2>
@@ -773,7 +825,8 @@
 </section>
 
 <!-- TUDO O QUE VOCÊ VAI RECEBER -->
-<section class="bg-gray">
+<div class="floral-divider fd-biblia" aria-hidden="true"></div>
+<section class="bg-gray deco db-cruz pb-tl da-lirio pa-br">
   <div class="container">
     <div class="section-head">
       <h2>Conheça os ensinamentos bíblicos que você vai encontrar no App Mulher de Fé:</h2>
@@ -848,7 +901,7 @@
 </section>
 
 <!-- BONUS -->
-<section class="bg-white">
+<section class="bg-white deco db-flores pb-tr da-pomba pa-bl">
   <div class="container">
     <div class="section-head">
       <h2>Você também vai receber 4 Funcionalidades Bônus no App:</h2>
@@ -900,7 +953,8 @@
 </section>
 
 <!-- PLANOS -->
-<section class="bg-gray" id="planos">
+<div class="floral-divider fd-cruz" aria-hidden="true"></div>
+<section class="bg-gray deco db-trigo pb-tr da-flores pa-bl" id="planos">
   <div class="container">
     <div class="section-head">
       <h2>Escolha o plano ideal para você:</h2>
@@ -965,7 +1019,7 @@
 </section>
 
 <!-- GARANTIA -->
-<section class="bg-white">
+<section class="bg-white deco db-maos pb-tl da-cruz pa-br">
   <div class="container">
     <div class="guarantee-wrap">
       <span class="seal">
@@ -981,7 +1035,8 @@
 </section>
 
 <!-- COMO FUNCIONA -->
-<section class="bg-gray">
+<div class="floral-divider fd-pomba" aria-hidden="true"></div>
+<section class="bg-gray deco db-biblia pb-tr da-ramo pa-bl">
   <div class="container">
     <div class="section-head">
       <h2>Veja como é fácil começar:</h2>
@@ -1035,7 +1090,7 @@
 </section>
 
 <!-- FAQ -->
-<section class="bg-white">
+<section class="bg-white deco db-lirio pb-tl da-borboleta pa-br">
   <div class="container">
     <div class="section-head">
       <h2>Perguntas Frequentes:</h2>
@@ -1077,7 +1132,8 @@
 </section>
 
 <!-- AUTORIDADE -->
-<section class="bg-gray">
+<div class="floral-divider fd-biblia" aria-hidden="true"></div>
+<section class="bg-gray deco db-pomba pb-tr da-flores pa-bl">
   <div class="container">
     <div class="section-head">
       <h2>Conheça quem está por trás do App Mulher de Fé:</h2>
